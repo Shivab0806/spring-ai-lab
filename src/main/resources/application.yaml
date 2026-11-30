@@ -17,6 +17,9 @@ spring:
 logging:
   level:
     root: INFO
+    com:
+      spring:
+        ai: DEBUG
     org:
       springframework:
         ai:
