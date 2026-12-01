@@ -28,7 +28,7 @@ public class AIChatController {
     }
 
     @GetMapping("/message")
-    public ChatResponse getAiMessageService(@RequestBody ChatRequest chatRequest) {
+    public String getAiMessageService(@RequestBody ChatRequest chatRequest) {
         return aiMessageService.chat(chatRequest);
     }
 }

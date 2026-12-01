@@ -2,6 +2,17 @@ spring:
   application:
     name: spring-ai-lab
 
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring-ai-lab?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+
   ai:
     google:
       genai:
@@ -14,9 +25,16 @@ spring:
       chat:
         options:
           model: llama3.2:3b
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
 logging:
   level:
     root: INFO
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
+    org.springframework.jdbc.core.StatementCreatorUtils: TRACE
     com:
       spring:
         ai: DEBUG

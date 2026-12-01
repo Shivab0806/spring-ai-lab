@@ -5,9 +5,9 @@ import com.spring.ai.enums.AiProvider;
 import com.spring.ai.service.AIChatService;
 import com.spring.ai.service.AIMessageRoles;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
 
@@ -36,7 +36,7 @@ public class OllamaChatService implements AIChatService, AIMessageRoles {
     }
 
     @Override
-    public ChatResponse chat(ChatRequest chatRequest) {
+    public String chat(ChatRequest chatRequest) {
         UserMessage userMessage= new UserMessage(chatRequest.message());
 
         SystemMessage systemMessage = new SystemMessage(
@@ -50,7 +50,8 @@ public class OllamaChatService implements AIChatService, AIMessageRoles {
 
         return ollamaChatClient.
                 prompt(prompt)
-                .call().chatResponse();
+                .advisors(advisorSpec -> advisorSpec.param(ChatMemory.CONVERSATION_ID,"1"))
+                .call().content();
     }
 
 }
