@@ -39,4 +39,11 @@ public class AiChatClientConfig {
                 .chatMemoryRepository(jdbcChatMemoryRepository)
                 .build();
     }
+
+    @Bean("lamaChatClient")
+    public ChatClient OllamaChatClient(OllamaChatModel ollamaChatModel) {
+        return ChatClient.builder(ollamaChatModel)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .build();
+    }
 }

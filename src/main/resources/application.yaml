@@ -30,6 +30,17 @@ spring:
         repository:
           jdbc:
             initialize-schema: always
+    vectorstore:
+        qdrant:
+          initialize-schema: true
+          host: localhost
+          port: 6334
+          collection-name: spring-ai-lab
+  docker:
+    compose:
+      stop:
+        command: Down
+
 logging:
   level:
     root: INFO
